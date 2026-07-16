@@ -1,24 +1,132 @@
 {
   "name": "@try.bivek/dsts",
   "version": "1.0.1",
-  "description": "",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "description": "A lightweight, fully typed TypeScript library of essential data structures: LinkedList, Stack, Queue, and MinHeap.",
+  "keywords": [
+    "typescript",
+    "data-structures",
+    "linked-list",
+    "stack",
+    "queue",
+    "deque",
+    "heap",
+    "min-heap",
+    "max-heap",
+    "priority-queue",
+    "algorithms",
+    "generics"
+  ],
+  "author": "Bivek Gharti",
+  "license": "MIT",
+  "homepage": "https://github.com/gcbibek3353/dsts#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gcbibek3353/dsts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gcbibek3353/dsts/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./linked-list": {
+      "import": {
+        "types": "./dist/LinkedList.d.ts",
+        "default": "./dist/LinkedList.js"
+      },
+      "require": {
+        "types": "./dist/LinkedList.d.cts",
+        "default": "./dist/LinkedList.cjs"
+      }
+    },
+    "./stack": {
+      "import": {
+        "types": "./dist/Stack.d.ts",
+        "default": "./dist/Stack.js"
+      },
+      "require": {
+        "types": "./dist/Stack.d.cts",
+        "default": "./dist/Stack.cjs"
+      }
+    },
+    "./queue": {
+      "import": {
+        "types": "./dist/Queue.d.ts",
+        "default": "./dist/Queue.js"
+      },
+      "require": {
+        "types": "./dist/Queue.d.cts",
+        "default": "./dist/Queue.cjs"
+      }
+    },
+    "./deque": {
+      "import": {
+        "types": "./dist/Deque.d.ts",
+        "default": "./dist/Deque.js"
+      },
+      "require": {
+        "types": "./dist/Deque.d.cts",
+        "default": "./dist/Deque.cjs"
+      }
+    },
+    "./min-heap": {
+      "import": {
+        "types": "./dist/MinHeap.d.ts",
+        "default": "./dist/MinHeap.js"
+      },
+      "require": {
+        "types": "./dist/MinHeap.d.cts",
+        "default": "./dist/MinHeap.cjs"
+      }
+    },
+    "./max-heap": {
+      "import": {
+        "types": "./dist/MaxHeap.d.ts",
+        "default": "./dist/MaxHeap.js"
+      },
+      "require": {
+        "types": "./dist/MaxHeap.d.cts",
+        "default": "./dist/MaxHeap.cjs"
+      }
+    },
+    "./priority-queue": {
+      "import": {
+        "types": "./dist/PriorityQueue.d.ts",
+        "default": "./dist/PriorityQueue.js"
+      },
+      "require": {
+        "types": "./dist/PriorityQueue.d.cts",
+        "default": "./dist/PriorityQueue.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
     "dist"
   ],
+  "sideEffects": false,
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "build": "tsc"
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
   "devDependencies": {
     "@vitest/coverage-v8": "^4.1.10",
+    "tsup": "^8.5.1",
     "typescript": "^5.9.2",
     "vitest": "^4.1.10"
   }
