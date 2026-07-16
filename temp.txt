@@ -1,0 +1,29 @@
+Linked List 
+
+*[Symbol.iterator](): Iterator<T> {
+    let curr = this.head;
+    while (curr) {
+      yield curr.value;
+      curr = curr.next;
+    }
+  }
+
+  static from<T>(iterable: Iterable<T>): LinkedList<T> {
+    const list = new LinkedList<T>();
+    for (const value of iterable) list.insertAtTail(value);
+    return list;
+  }
+
+get size() or get_size() or size() ??
+
+Stack 
+[Symbol.iterator](): Iterator<T> { return this.list[Symbol.iterator](); }
+
+Queue 
+*[Symbol.iterator](): Iterator<T> {
+    let curr = this.head;
+    while (curr) {
+      yield curr.value;
+      curr = curr.next;
+    }
+  }

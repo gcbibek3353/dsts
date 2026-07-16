@@ -1,6 +1,14 @@
 class MinHeap {
   heap: number[] = [];
 
+  size(): number { return this.heap.length; }
+
+  isEmpty(): boolean { return this.heap.length === 0; }
+
+  peek(): number | undefined { return this.heap[0]; }
+
+  clear() { this.heap = []; this.heap.length = 0; }
+
   insert(val: number) {
     this.heap.push(val);
     this.bubbleUp();
@@ -16,7 +24,7 @@ class MinHeap {
     }
   }
 
-  extractMin(): number | undefined {
+  getMin(): number | undefined {
     if (!this.heap.length) return undefined;
     const min = this.heap[0];
     const end = this.heap.pop()!;
@@ -42,6 +50,38 @@ class MinHeap {
 
       [this.heap[index], this.heap[swap]] = [this.heap[swap]!, this.heap[index]!];
       index = swap;
+    }
+  }
+
+  // Copy in internal heap order (not sorted). Use getMin repeatedly for sorted output.
+  toArray(): number[] { return [...this.heap]; }
+
+  *[Symbol.iterator](): Iterator<number> {
+    yield* this.heap;
+  }
+
+  // Build a heap from an array in O(n) instead of n inserts of O(log n).
+  static heapify(values: number[]): MinHeap {
+    const heap = new MinHeap();
+    heap.heap = [...values];
+    for (let i = Math.floor(heap.heap.length / 2) - 1; i >= 0; i--) {
+      heap.bubbleDownFrom(i);
+    }
+    return heap;
+  }
+
+  private bubbleDownFrom(start: number) {
+    let index = start;
+    const length = this.heap.length;
+    while (true) {
+      const left = 2 * index + 1;
+      const right = 2 * index + 2;
+      let smallest = index;
+      if (left < length && this.heap[left]! < this.heap[smallest]!) smallest = left;
+      if (right < length && this.heap[right]! < this.heap[smallest]!) smallest = right;
+      if (smallest === index) break;
+      [this.heap[index], this.heap[smallest]] = [this.heap[smallest]!, this.heap[index]!];
+      index = smallest;
     }
   }
 }

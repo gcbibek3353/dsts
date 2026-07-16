@@ -4,14 +4,18 @@ class Stack<T> {
   private list = new LinkedList<T>();
 
   push(value: T) { this.list.insertAtHead(value); }
-  pop(): T | undefined {
-    if (!this.list.head) return undefined;
-    const val = this.list.head.value;
-    this.list.head = this.list.head.next;
-    return val;
-  }
+  pop(): T | undefined { return this.list.removeHead(); }
   peek(): T | undefined { return this.list.head?.value; }
-  isEmpty(): boolean { return !this.list.head; }
+  isEmpty(): boolean { return this.list.isEmpty(); }
+
+  size(): number { return this.list.size(); }
+
+  clear() { this.list.clear(); }
+
+  // Top of the stack first.
+  toArray(): T[] { return this.list.toArray(); }
+
+  [Symbol.iterator](): Iterator<T> { return this.list[Symbol.iterator](); }
 }
 
 export default Stack;
